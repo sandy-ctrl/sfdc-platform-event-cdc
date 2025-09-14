@@ -1,0 +1,29 @@
+<template>
+    <lightning-card title="Platform Event & CDC Component">
+        <template if:true={isLoading}>
+            <lightning-spinner alternative-text="Loading..." size="medium"></lightning-spinner>
+        </template>
+        <template if:true={accountData.length}>
+            <lightning-datatable 
+                key-field="Id" 
+                data={accountData} 
+                columns={columns}
+            >
+            </lightning-datatable>
+        </template>
+
+        <template if:false={accountData.length}>
+            <div class="slds-p-around_medium">No records found.</div>
+        </template>
+        <!-- Pagination Controls -->
+        <div class="pagination">
+            <lightning-button variant="brand-outline" label="Previous" onclick={handlePrevious} disabled={isFirstPage}>
+            </lightning-button>
+
+            <span>Page {pageNumber} of {totalPages}</span>
+
+            <lightning-button variant="brand-outline" label="Next" onclick={handleNext} disabled={isLastPage}>
+            </lightning-button>
+        </div>
+    </lightning-card>
+</template>
